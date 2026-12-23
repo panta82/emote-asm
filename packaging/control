@@ -1,0 +1,15 @@
+Package: emote-asm
+Version: @VERSION@
+Section: utils
+Priority: optional
+Architecture: amd64
+Maintainer: panta82 <panta82@users.noreply.github.com>
+Installed-Size: @SIZE@
+Homepage: https://github.com/panta82/emote-asm
+Description: tiny emoji picker for X11, written in assembly
+ Opens on a keyboard shortcut, searches emojis by name or tag, and pastes the
+ chosen ones into the app you were using. A static binary with no dependencies,
+ locked in memory so that it opens instantly even when the computer is swapping.
+ .
+ X11 only, it does not support Wayland. Start it for your user with
+ "systemctl --user enable --now emote-asm".

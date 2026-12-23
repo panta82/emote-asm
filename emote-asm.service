@@ -1,0 +1,21 @@
+[Unit]
+Description=Emoji picker
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionEnvironment=XDG_SESSION_TYPE=x11
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+# Options go in ~/.config/emote-asm.conf, for example:
+#   EMOTE_ARGS=--dark ctrl+alt+e
+Environment=EMOTE_ARGS=
+EnvironmentFile=-%E/emote-asm.conf
+ExecStart=/usr/bin/emote-asm $EMOTE_ARGS
+Restart=on-failure
+RestartSec=3
+Slice=session.slice
+MemorySwapMax=0
+
+[Install]
+WantedBy=graphical-session.target

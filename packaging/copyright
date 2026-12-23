@@ -1,0 +1,31 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: emote-asm
+Source: https://github.com/panta82/emote-asm
+Comment:
+ emote-asm is a rewrite of Emote, https://github.com/tom-james-watson/Emote.
+ The rewrite was written by Claude Opus 5.6, an AI model by Anthropic.
+ .
+ The binary contains images and data made from the works listed below. Full
+ license texts are in the licenses directory next to this file.
+
+Files: *
+Copyright: Tom Watson and contributors
+License: GPL-3.0-or-later
+ See licenses/GPL-3.0.md.
+
+Files: static/fonts/NotoColorEmoji.ttf
+Copyright: Google Inc. and the Noto Project Authors
+License: OFL-1.1
+ The binary contains the emojis of Noto Color Emoji and the letters of Noto Sans,
+ rendered as images. See licenses/Noto-OFL-1.1.txt.
+
+Files: static/emojis.csv
+Copyright: OpenMoji contributors
+License: CC-BY-SA-4.0
+ Emoji names and tags, filtered from https://openmoji.org/. The license text is
+ at https://creativecommons.org/licenses/by-sa/4.0/legalcode.
+
+Files: static/icons/*
+Copyright: Lucide Icons and Contributors, Cole Bemis
+License: ISC and MIT
+ See licenses/Lucide-ISC-MIT.txt.
