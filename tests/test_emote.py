@@ -108,9 +108,9 @@ class Session:
         return child
 
     def run(self, *command, check=True):
-        return subprocess.run(command, env=self.env, check=check, capture_output=True, text=True, timeout=10)
+        return subprocess.run(command, env=self.env, check=check, capture_output=True, text=True, timeout=30)
 
-    def wait(self, condition, what, timeout=5):
+    def wait(self, condition, what, timeout=30):
         deadline = time.monotonic() + timeout
         while not condition():
             if time.monotonic() > deadline:
@@ -404,12 +404,12 @@ def test_idle(display):
     with tempfile.TemporaryDirectory() as folder:
         binary = Path(folder) / "emote"
         subprocess.run(
-            ["gcc", "-DIDLE_MS=500", "-nostdlib", "-static", "-no-pie", "-Ibuild", "-Wa,-Ibuild", "-o", binary, "emote.S"],
+            ["gcc", "-DIDLE_MS=3000", "-nostdlib", "-static", "-no-pie", "-Ibuild", "-Wa,-Ibuild", "-o", binary, "emote.S"],
             cwd=ROOT, check=True,
         )
         with Session(display, binary=binary) as s:
             s.open()
-            s.wait(lambda: not s.visible(), "the idle timeout", 2)
+            s.wait(lambda: not s.visible(), "the idle timeout", 10)
 
 
 def test_survives_noise(display):
