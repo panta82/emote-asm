@@ -64,7 +64,6 @@ class Session:
             "LANG": "C.UTF-8",
         }
         self.children = []
-        self.symbols = None
         self.binary = binary
         (self.dir / ".local/share/emote-asm").mkdir(parents=True)
         self.state_file = self.dir / ".local/share/emote-asm/state"
@@ -78,6 +77,9 @@ class Session:
             self.start(args)
 
     def start(self, args=()):
+        # Before the picker starts: on a cold disk this can outlast its idle timeout.
+        listing = subprocess.run(["nm", str(self.binary)], capture_output=True, text=True, check=True).stdout
+        self.symbols = {f[2]: int(f[0], 16) for f in map(str.split, listing.splitlines()) if len(f) == 3}
         self.log = open(self.dir / "log", "wb+")
         self.picker = self.spawn([str(self.binary), *args], stderr=self.log)
         self.wait(lambda: self.window() is not None or self.picker.poll() is not None, "the picker")
@@ -136,9 +138,6 @@ class Session:
 
     def number(self, name, size=4):
         """Read one of the picker's own variables."""
-        if self.symbols is None:
-            listing = subprocess.run(["nm", str(self.binary)], capture_output=True, text=True, check=True).stdout
-            self.symbols = {f[2]: int(f[0], 16) for f in map(str.split, listing.splitlines()) if len(f) == 3}
         return int.from_bytes(self.memory(name, size), "little")
 
     def memory(self, name, size):
